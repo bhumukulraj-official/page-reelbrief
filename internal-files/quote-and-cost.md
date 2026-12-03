@@ -28,8 +28,13 @@ Quote line items on the studio API use rupees.
 Video production, auto-posting, generated scripts, guaranteed performance. Also excluded: native mobile apps, enterprise multi-tenancy unless explicitly scoped, data migration, 24/7 support, custom hardware, penetration-test certification and full legal/tax compliance certification.
 
 ## Still open before a quote is sent
-- Tax inclusive or exclusive
-- Revisions included
-- Whether a contract signature is required
-- Quote valid-until date
-- Warranty, support, cancellation and IP terms
+
+| Item | Owner | Status | Due gate / build impact |
+|---|---|---|---|
+| RB-01 three fixed template contents/placeholders/versions | Client brand/agency owner | Open — blocker | M1; blocks templates |
+| RB-02 empty-field behavior and field length limits | Client brand/agency owner | Open — blocker | M1; blocks brief/templates |
+| RB-03 text export format/filename/encoding/retention | Client brand/agency owner | Open — blocker | M2; blocks export |
+| RB-04 save/version limits/history/restore | Client brand/agency owner + Studio lead | Open — blocker | M2; blocks editing/export |
+| RB-05 product-claim approval and approver | Client brand/agency owner | Open — blocker | M1; blocks brief/scripts |
+| RB-06 brief/script fixtures, acceptance signatory and retention | Client owner | Open — blocker | M2/M3; blocks acceptance |
+| RB-07 tax inclusive/exclusive, revisions, contract signature, quote validity, warranty, support, cancellation and IP | Studio lead + Client owner | Open — commercial gate | Blocks quote/contract |

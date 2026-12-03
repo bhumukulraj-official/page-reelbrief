@@ -1,33 +1,36 @@
 # Testing and acceptance — ReelBrief
 
-Proposed plan; **no tests have been executed and no acceptance passed**.
+Status: **cases defined; execution not yet recorded**. Use approved synthetic briefs and template fixtures. Every case needs fixture, environment, result, timestamp, reviewer and sanitized evidence.
 
-## Feature traceability
-| Test / requirement | Scenario | Expected evidence |
-|---|---|---|
-| AT-01 / F1 | Enter product name, offer, audience, and call to action | Approved fixture exercises the workflow; operator verifies persisted result or exported artifact, correct permission and a clear error for invalid input. |
-| AT-02 / F2 | Fill three fixed script templates with those fields | Approved fixture exercises the workflow; operator verifies persisted result or exported artifact, correct permission and a clear error for invalid input. |
-| AT-03 / F3 | Edit the filled text | Approved fixture exercises the workflow; operator verifies persisted result or exported artifact, correct permission and a clear error for invalid input. |
-| AT-04 / F4 | Save and export the chosen script as text | Approved fixture exercises the workflow; operator verifies persisted result or exported artifact, correct permission and a clear error for invalid input. |
+## Feature acceptance cases
 
-## Domain-specific review
-- Verify the exact sequence `briefed → filled → edited → exported` on approved fixtures, including a rejected/failed branch; record actual transition guards in implementation tests.
-- Validate the entity relationships in ARCHITECTURE.md: deleting or editing one brief cannot corrupt related script records; archived records follow the agreed retention policy.
-- Review each product-specific constraint below with a named business owner, not only a developer:
-- No promise of virality.
-- Templates only insert the fields the operator typed. Empty fields stay blank.
-- The app does not add product claims of its own.
+| ID | Feature | Pass case | Fail case |
+|---|---|---|---|
+| RB-F1-P / RB-F1-F | Four-field brief | **Pass:** the operator saves valid product/offer/audience/CTA fields and sees the source brief. | **Fail:** overlong/invalid input leaves the prior brief unchanged; worker/anonymous cannot edit or read another operator's brief. |
+| RB-F2-P / RB-F2-F | Three template fills | **Pass:** the three approved template versions produce the expected text using only the four fields. | **Fail:** missing template/version creates no partial set; empty fields stay blank; no claims/synonyms/model output are added; worker cannot alter templates; cross-operator generation is denied. |
+| RB-F3-P / RB-F3-F | Edit text | **Pass:** the operator edits a draft and saves the exact text as a new version with history. | **Fail:** overlong text or stale version leaves the prior saved text unchanged; the app does not restore placeholders or add claims; worker/anonymous cannot edit. |
+| RB-F4-P / RB-F4-F | Save/export text | **Pass:** the chosen saved version exports as the approved text format with identical content and export ID. | **Fail:** no saved script is a true empty state; save/export failure is retryable and preserves the last version; anonymous/cross-operator export is denied; re-export does not duplicate the batch. |
 
-## Automated checks before release
-- Unit: validation boundaries, state guards, deterministic totals/rules and timezone-sensitive dates. Financial units must survive save/read/export without a 100x error.
-- Integration: DB constraints, provider sandbox request/response mapping, denied OAuth scope, timeout/rate limit and expired credentials. No mock-only “production ready” claim.
-- Retry/concurrency: resend one input/event twice, crash after persistence and retry, then prove no duplicate irreversible action. Test concurrent requests to a scarce slot/stock/ticket when applicable.
-- Access control: anonymous user denied on private routes; user A cannot read/update user B objects; operator access cannot disclose secrets. Worker-only configuration permissions tested instead of irrelevant signup tests.
-- Abuse: oversize/malformed upload, injected HTML/script, invalid webhook signature and unsafe URLs where those surfaces exist.
-- End-to-end: approved fixture through F1–F4 to final visible artifact/history; UI loading/empty/error/retry states and keyboard/mobile checks where UI exists.
+## Template, version and export checks
 
-## Operational acceptance
-Deploy staging, run smoke test, restore backup into isolated storage/database and verify one representative record/artifact. Validate error notifications without posting private data. Record tested provider sandbox versus production clearly, with consent for any production test transaction.
+- Verify every transition in `PILOT_SPEC.md` §"State and action rules", including brief edits, re-fill, revert and failed export.
+- Test all four fields empty/partially empty, length boundaries, punctuation and placeholder-like text entered by the operator.
+- Confirm the three templates use only approved placeholders and no product claim appears that was not typed/approved by the operator.
+- Export the same version twice and compare content/ID; a new edit creates a new version and preserves prior exports.
+
+## Security and operational checks
+
+- Anonymous/cross-operator users cannot read briefs, templates, scripts or exports; worker cannot edit saved text/templates.
+- Brief/script content is absent from logs/public URLs; retention and version limits are verified.
+- Staging smoke, backup restore and one representative brief/template/edit/export verification are recorded before M3.
 
 ## Release gate / evidence register
-No unresolved critical/high security or data-loss defects; business owner approves F1–F4 and exclusions. Record test ID, fixture, environment, result, timestamp, sanitized screenshot/log and reviewer in the actual handover. All current results are **NOT RUN**. Numeric load/accuracy targets require agreed representative samples; no benchmark is invented here.
+
+No unresolved critical/high security, cross-operator access, content-integrity or data-loss defect is accepted. The brand/agency owner approves F1–F4, templates/empty-field/export/version/claim rules and exclusions. All current results are **NOT RUN**.
+
+| Evidence item | Required record |
+|---|---|
+| Test execution | Test ID, fixture ID, environment, result, timestamp and reviewer |
+| Template evidence | Brief/template versions, expected vs actual filled text and empty-field result |
+| Export evidence | Script/export version, exact content comparison and retry result |
+| Handover | Accepted limitations, retention owner and client signatory |
