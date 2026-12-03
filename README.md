@@ -1,6 +1,6 @@
 # ReelBrief - Reel Script Templates
 
-- Provisional development budget: **₹11,000** (single-business MVP); within the owner's ₹2,000–₹50,000 range. Tax treatment is unconfirmed.
+- Provisional development budget: **₹28,000** (bounded pilot MVP); within the ₹25,000–₹35,000 project range. Tax treatment is unconfirmed.
 - Intended buyer: D2C Brand / Agency. This describes a target persona, not a verified customer.
 - Build concept: Product, offer, audience, and CTA fill three fixed reel-script templates the operator edits and exports.
 - Client preview: seeded screens cover the pilot. No model API and no live provider account.

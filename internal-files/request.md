@@ -23,8 +23,8 @@ Product, offer, audience, and CTA fill three fixed reel-script templates the ope
 - **F4:** Save and export the chosen script as text.
 
 ## Budget the request would carry
-- Proposed: ₹11,000
-- Same amount in paise for `POST /requests`: 1100000
+- Proposed: ₹28,000
+- Same amount in paise for `POST /requests`: 2800000
 - Currency: INR
 - Flexible: no, until a client negotiates
 - Deadline: not set

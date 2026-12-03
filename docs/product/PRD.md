@@ -1,6 +1,6 @@
 # Product requirements — ReelBrief
 
-Status: approved for build. Budget envelope: ₹11,000.
+Status: approved for build. Budget envelope: ₹28,000.
 
 ## Business problem
 D2C founders rewrite the same hook, problem, proof, and CTA structure for every product. The original business claims are supplied assumptions, not independently validated market statistics.
