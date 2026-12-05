@@ -11,6 +11,7 @@ Thumbs.db
 
 # Dependencies and build output (in case code is added later)
 node_modules/
+.next/
 dist/
 build/
 coverage/
@@ -19,3 +20,4 @@ coverage/
 # Local tooling
 .cache/
 tmp/
+*.tsbuildinfo
