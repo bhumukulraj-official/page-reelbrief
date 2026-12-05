@@ -6,6 +6,20 @@
 - Client preview: seeded screens cover the pilot. No model API and no live provider account.
 - This pack narrows the original promise to an affordable pilot. Original stack suggestions are not mandatory architecture decisions.
 
+## Screenshots
+
+| Sign in | Dashboard |
+|---|---|
+| ![Operator sign-in](docs/screenshots/01-login.png) | ![Dashboard with briefs](docs/screenshots/02-dashboard.png) |
+
+| F1 · Four-field brief | F2 · Three templates filled |
+|---|---|
+| ![New brief form](docs/screenshots/03-new-brief.png) | ![Brief with three filled scripts](docs/screenshots/04-brief-filled-scripts.png) |
+
+| F3/F4 · Edit and export `.txt` | Privacy & retention notice |
+|---|---|
+| ![Edited script exported as .txt](docs/screenshots/05-edit-and-export.png) | ![Operator data and retention notice](docs/screenshots/06-privacy-notice.png) |
+
 ## Read in order
 1. [product/PILOT_SPEC.md](docs/product/PILOT_SPEC.md) — BRD, per-feature FRD behavior and owned open decisions.
 2. [product/PRD.md](docs/product/PRD.md) — Users, pilot features, journey and success evidence.
