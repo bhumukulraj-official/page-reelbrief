@@ -1,0 +1,155 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ScriptStatus {
+  filled
+  edited
+  exported
+}
+
+model Operator {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  passwordHash String
+  businessId   String   @default("default-business")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  briefs       Brief[]
+  scripts      Script[]
+  exports      ExportBatch[]
+}
+
+model Brief {
+  id             String   @id @default(cuid())
+  businessId     String
+  operatorId     String
+  currentVersion Int      @default(1)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  operator Operator       @relation(fields: [operatorId], references: [id], onDelete: Cascade)
+  versions BriefVersion[]
+  scripts  Script[]
+
+  @@index([businessId, operatorId])
+}
+
+model BriefVersion {
+  id          String   @id @default(cuid())
+  briefId     String
+  version     Int
+  productName String   @db.VarChar(120)
+  offer       String   @default("") @db.VarChar(300)
+  audience    String   @default("") @db.VarChar(300)
+  cta         String   @default("") @db.VarChar(300)
+  createdAt   DateTime @default(now())
+
+  brief          Brief           @relation(fields: [briefId], references: [id], onDelete: Cascade)
+  scriptVersions ScriptVersion[]
+
+  @@unique([briefId, version])
+}
+
+model Template {
+  id        String   @id @default(cuid())
+  slug      String   @unique
+  name      String
+  sortOrder Int      @unique
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  versions TemplateVersion[]
+  scripts  Script[]
+}
+
+model TemplateVersion {
+  id        String   @id @default(cuid())
+  templateId String
+  version   Int
+  body      String
+  createdAt DateTime @default(now())
+
+  template       Template        @relation(fields: [templateId], references: [id], onDelete: Cascade)
+  scriptVersions ScriptVersion[]
+
+  @@unique([templateId, version])
+}
+
+model Script {
+  id             String       @id @default(cuid())
+  businessId     String
+  operatorId     String
+  briefId        String
+  templateId     String
+  status         ScriptStatus @default(filled)
+  currentVersion Int          @default(1)
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  operator Operator        @relation(fields: [operatorId], references: [id], onDelete: Cascade)
+  brief    Brief           @relation(fields: [briefId], references: [id], onDelete: Cascade)
+  template Template        @relation(fields: [templateId], references: [id])
+  versions ScriptVersion[]
+
+  @@unique([briefId, templateId])
+  @@index([businessId, operatorId])
+}
+
+model ScriptVersion {
+  id                   String   @id @default(cuid())
+  scriptId             String
+  version              Int
+  content              String
+  sourceBriefVersionId String
+  templateVersionId    String
+  createdAt            DateTime @default(now())
+
+  script             Script          @relation(fields: [scriptId], references: [id], onDelete: Cascade)
+  sourceBriefVersion BriefVersion    @relation(fields: [sourceBriefVersionId], references: [id])
+  templateVersion    TemplateVersion @relation(fields: [templateVersionId], references: [id])
+  exports            ExportBatch[]
+
+  @@unique([scriptId, version])
+}
+
+model ExportBatch {
+  id              String   @id @default(cuid())
+  exportNumber    String   @unique
+  businessId      String
+  operatorId      String
+  scriptVersionId String
+  format          String   @default("txt")
+  encoding        String   @default("utf-8")
+  filename        String
+  byteSize        Int
+  checksumSha256  String
+  createdAt       DateTime @default(now())
+
+  operator      Operator      @relation(fields: [operatorId], references: [id], onDelete: Cascade)
+  scriptVersion ScriptVersion @relation(fields: [scriptVersionId], references: [id], onDelete: Cascade)
+
+  @@unique([scriptVersionId, format, encoding])
+  @@index([businessId, operatorId])
+}
+
+model AuditLog {
+  id           String   @id @default(cuid())
+  businessId   String
+  actorType    String
+  actorId      String
+  action       String
+  resourceType String
+  resourceId   String
+  outcome      String
+  createdAt    DateTime @default(now())
+
+  @@index([businessId, createdAt])
+}
